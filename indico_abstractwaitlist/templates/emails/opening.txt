@@ -1,0 +1,28 @@
+{% extends 'emails/base_i18n.txt' %}
+
+{% block subject -%}
+    {% if opening.track -%}
+        {% trans track=opening.track.title %}A place opened in "{{ track }}"{% endtrans %}
+    {%- else -%}
+        {% trans title=event.title %}A place opened in {{ title }}{% endtrans %}
+    {%- endif %}
+{%- endblock %}
+
+{% block header_recipient %}{% trans %}Dear convener,{% endtrans %}{% endblock %}
+
+{% block body -%}
+{% if opening.left_abstract -%}
+{% trans id=opening.left_abstract.friendly_id, title=opening.left_abstract.title, reason=opening.reason.title -%}
+Abstract #{{ id }} "{{ title }}" no longer holds its place ({{ reason }}).
+{%- endtrans %}
+{%- else -%}
+{% trans reason=opening.reason.title %}A place has opened ({{ reason }}).{% endtrans %}
+{%- endif %}
+
+{% if opening.track -%}
+{% trans %}The waiting list for the track, with a "Promote" button on the next abstract:{% endtrans %}
+{{ url_for_plugin('abstractwaitlist.track', opening.track, _external=true) }}
+{%- else -%}
+{{ url_for_plugin('abstractwaitlist.index', event, _external=true) }}
+{%- endif %}
+{%- endblock %}

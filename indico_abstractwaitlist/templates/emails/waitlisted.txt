@@ -1,0 +1,15 @@
+{% extends 'emails/base_i18n.txt' %}
+
+{% block subject -%}
+    {% trans id=abstract.friendly_id %}Your abstract #{{ id }} is on the waiting list{% endtrans %}
+{%- endblock %}
+
+{% block header_recipient %}{% trans %}Dear author,{% endtrans %}{% endblock %}
+
+{% block body -%}
+{% trans title=abstract.title, event=abstract.event.title -%}
+About your abstract "{{ title }}" submitted to {{ event }}:
+{%- endtrans %}
+
+{{ text }}
+{%- endblock %}

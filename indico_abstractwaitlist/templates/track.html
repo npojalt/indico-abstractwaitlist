@@ -1,0 +1,132 @@
+{% extends 'events/display/conference/base.html' %}
+{% from 'abstractwaitlist:_macros.html' import csrf %}
+
+{% block title %}{% trans %}Waiting list{% endtrans %}: {{ track.title }}{% endblock %}
+
+{% block content %}
+    {% if tracks|length > 1 %}
+        <div class="group i-selection" style="margin-bottom: 1em; flex-wrap: wrap;">
+            {% for t in tracks %}
+                <a class="i-button{% if t == track %} highlight{% endif %}" href="{{ url_for_plugin('abstractwaitlist.track', t) }}">{{ t.title }}</a>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if openings %}
+        <div class="i-callout warning" style="margin-bottom: 1.5em;" id="abstractwaitlist-openings">
+            <strong>{% trans count=openings|length %}{{ count }} open place(s) in this track{% endtrans %}</strong>
+            <ul style="margin: .5em 0 0 1.2em;">
+                {% for opening in openings %}
+                    <li>
+                        {{ opening.reason.title }}
+                        {%- if opening.left_abstract %}: #{{ opening.left_abstract.friendly_id }} {{ opening.left_abstract.title }}{% endif %}
+                        <span class="text-superfluous">({{ opening.detected_dt|format_datetime('short') }})</span>
+                        {% if can_manage %}
+                            {% if rows %}
+                                {% set first = rows[0].entry %}
+                                <form method="post" style="display: inline;" action="{{ url_for_plugin('abstractwaitlist.promote', track, entry_id=first.id) }}" data-title="{% trans %}Promote{% endtrans %}" data-confirm="{% trans id=first.abstract.friendly_id, title=first.abstract.title %}Accept #{{ id }} “{{ title }}” into this place? Indico sends its authors the acceptance email, if the event has one set up.{% endtrans %}">
+                                    {{ csrf() }}
+                                    <input type="hidden" name="opening_id" value="{{ opening.id }}">
+                                    <button class="i-button highlight" type="submit">
+                                        {%- trans id=first.abstract.friendly_id %}Promote #{{ id }}{% endtrans -%}
+                                    </button>
+                                </form>
+                            {% endif %}
+                            <form method="post" style="display: inline;" action="{{ url_for_plugin('abstractwaitlist.opening_dismiss', track, opening_id=opening.id) }}">
+                                {{ csrf() }}
+                                <button class="i-button" type="submit">{% trans %}Dismiss{% endtrans %}</button>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if can_manage %}
+        <div class="toolbar" style="margin-bottom: 1em; gap: .6em;">
+            {% if candidates %}
+                <a class="i-button icon-plus highlight" href="{{ url_for_plugin('abstractwaitlist.add', track) }}">{% trans %}Add abstract{% endtrans %}</a>
+            {% endif %}
+            <form method="post" style="display: inline;" action="{{ url_for_plugin('abstractwaitlist.opening_report', track) }}">
+                {{ csrf() }}
+                <button class="i-button" type="submit" title="{% trans %}A presenter dropped out in a way Indico did not see{% endtrans %}">
+                    {%- trans %}A place opened in this track{% endtrans -%}
+                </button>
+            </form>
+        </div>
+    {% elif not can_manage %}
+        <p class="text-superfluous">{% trans %}You can view this list. Changing it or promoting takes judging rights.{% endtrans %}</p>
+    {% endif %}
+
+    {% if rows %}
+        <table class="i-table-widget" id="abstractwaitlist-table">
+            <thead>
+                <tr>
+                    <th>{% trans %}Rank{% endtrans %}</th>
+                    <th>{% trans %}Abstract{% endtrans %}</th>
+                    <th>{% trans %}Score{% endtrans %}</th>
+                    <th>{% trans %}Reviews{% endtrans %}</th>
+                    {% if can_manage %}<th></th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    {% set entry = row.entry %}
+                    <tr id="entry-{{ entry.id }}">
+                        <td><strong>{{ loop.index }}</strong></td>
+                        <td>
+                            <a href="{{ url_for('abstracts.display_abstract', row.abstract) }}">#{{ row.abstract.friendly_id }} {{ row.abstract.title }}</a>
+                            {% if row.outcome or row.discussion_url %}
+                                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: .3em; margin-top: .3em;">
+                                    {% if row.outcome %}<span class="i-tag warning" style="white-space: nowrap;">{{ row.outcome }}</span>{% endif %}
+                                    {% if row.discussion_url %}<a class="text-superfluous" href="{{ row.discussion_url }}">{% trans %}discussion{% endtrans %}</a>{% endif %}
+                                </div>
+                            {% endif %}
+                            <div class="text-superfluous">
+                                {%- trans date=entry.added_dt|format_date %}added {{ date }}{% endtrans %}
+                                {%- if entry.note %} · {{ entry.note }}{% endif -%}
+                            </div>
+                        </td>
+                        <td>{{ '%.2f'|format(row.score) if row.score is not none else '—' }}</td>
+                        <td>
+                            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: .3em;">
+                                {% for title, count in row.recommendations.items() %}<span class="i-tag" style="white-space: nowrap;">{{ count }}× {{ title }}</span>{% endfor %}
+                            </div>
+                        </td>
+                        {% if can_manage %}
+                            {# Wraps into two rows: the conference content column is too narrow
+                               for every control side by side. #}
+                            <td style="width: 190px;">
+                                <div style="display: flex; flex-wrap: wrap; gap: .25em; align-items: center;">
+                                {% for direction, icon, label in (('top', 'icon-collapse', _('Move to top')), ('up', 'icon-arrow-up', _('Move up')), ('down', 'icon-arrow-down', _('Move down')), ('bottom', 'icon-expand', _('Move to bottom'))) %}
+                                    <form method="post" style="display: inline;" action="{{ url_for_plugin('abstractwaitlist.move', track, entry_id=entry.id, direction=direction) }}">
+                                        {{ csrf() }}
+                                        <button class="i-button {{ icon }}" type="submit" title="{{ label }}"></button>
+                                    </form>
+                                {% endfor %}
+                                <form method="post" style="display: inline;" action="{{ url_for_plugin('abstractwaitlist.move_rank', track, entry_id=entry.id) }}">
+                                    {{ csrf() }}
+                                    <input type="number" name="rank" min="1" max="{{ rows|length }}" style="width: 4em;" placeholder="#" aria-label="{% trans %}Set rank{% endtrans %}">
+                                </form>
+                                <form method="post" style="display: inline;" action="{{ url_for_plugin('abstractwaitlist.promote', track, entry_id=entry.id) }}" data-title="{% trans %}Promote{% endtrans %}" data-confirm="{% trans id=row.abstract.friendly_id, title=row.abstract.title %}Accept #{{ id }} “{{ title }}”? Indico sends its authors the acceptance email, if the event has one set up.{% endtrans %}">
+                                    {{ csrf() }}
+                                    <button class="i-button highlight" type="submit">
+                                        {%- trans %}Promote{% endtrans -%}
+                                    </button>
+                                </form>
+                                <form method="post" style="display: inline;" action="{{ url_for_plugin('abstractwaitlist.remove', track, entry_id=entry.id) }}" data-title="{% trans %}Remove{% endtrans %}" data-confirm="{% trans %}Take this abstract off the waiting list? It stays undecided.{% endtrans %}">
+                                    {{ csrf() }}
+                                    <button class="i-button icon-remove danger" type="submit" title="{% trans %}Remove from the waiting list{% endtrans %}"></button>
+                                </form>
+                                </div>
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="i-callout">{% trans %}The waiting list for this track is empty.{% endtrans %}</div>
+    {% endif %}
+{% endblock %}

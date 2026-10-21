@@ -1,0 +1,30 @@
+[project]
+name = 'indico-plugin-abstractwaitlist'
+description = 'A ranked waiting list of abstracts per track, with one-click promotion when a spot opens'
+readme = 'README.md'
+version = '0.1.0'
+license = 'MIT'
+authors = [
+    { name = 'Adam Jenkins' },
+]
+requires-python = '>=3.12.2, <3.13'
+dependencies = ['indico>=3.3']
+
+[project.entry-points.'indico.plugins']
+abstractwaitlist = 'indico_abstractwaitlist.plugin:AbstractWaitlistPlugin'
+
+[build-system]
+requires = ['hatchling==1.28.0']
+build-backend = 'hatchling.build'
+
+[tool.hatch.build]
+packages = ['indico_abstractwaitlist']
+exclude = [
+    '*.no-header',
+    '.keep',
+    'tests/',
+    '*_test.py',
+]
+artifacts = [
+    'indico_*/translations/**/*.mo',
+]
