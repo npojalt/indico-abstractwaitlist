@@ -1,0 +1,39 @@
+{% extends 'events/display/conference/base.html' %}
+{% from 'forms/_form.html' import form_header, form_rows, form_footer %}
+
+{% block title %}{% trans id=abstract.friendly_id %}Promote #{{ id }}{% endtrans %}{% endblock %}
+
+{% block content %}
+    <p>
+        {% trans id=abstract.friendly_id, title=abstract.title, track=track.title -%}
+            Accept #{{ id }} "{{ title }}" in the track "{{ track }}". This is Indico's own acceptance: the abstract
+            becomes a contribution, and its authors get the acceptance email if the event has one set up.
+        {%- endtrans %}
+    </p>
+    {% if opening %}
+        <p>
+            {% trans reason=opening.reason.title %}It fills the open place: {{ reason }}{% endtrans %}
+            {%- if opening.left_abstract %} (#{{ opening.left_abstract.friendly_id }} {{ opening.left_abstract.title }}
+            {%- if opening.left_abstract.accepted_contrib_type %}, {{ opening.left_abstract.accepted_contrib_type.name }}{% endif %}){% endif %}.
+        </p>
+    {% endif %}
+    {% if status %}
+        {% if status.ready %}
+            <div class="success-message-box" style="margin-bottom: 1em;"><div class="message-box-content"><span class="icon"></span><div class="message-text">
+                {%- trans done=status.done %}Reviews complete: {{ done }} current review(s).{% endtrans -%}
+            </div></div></div>
+        {% else %}
+            <div class="warning-message-box" style="margin-bottom: 1em;"><div class="message-box-content"><span class="icon"></span><div class="message-text">
+                {%- trans done=status.done, target=status.target %}Reviews not complete: {{ done }} of {{ target }} current.{% endtrans %}
+                {% if status.pre_revision %}{% trans count=status.pre_revision %}{{ count }} review(s) predate the latest revision.{% endtrans %}{% endif %}
+                {% if ready_only %}{% trans %}The settings allow promoting only abstracts whose reviews are complete.{% endtrans %}{% endif %}
+            </div></div></div>
+        {% endif %}
+    {% endif %}
+    {{ form_header(form, id='abstractwaitlist-promote-form') }}
+    {{ form_rows(form) }}
+    {% call form_footer(form) %}
+        <input class="i-button big highlight" type="submit" value="{% trans %}Accept it{% endtrans %}" {% if ready_only and ready is false %}disabled{% endif %}>
+        <a class="i-button big" href="{{ url_for_plugin('abstractwaitlist.track', track) }}">{% trans %}Cancel{% endtrans %}</a>
+    {% endcall %}
+{% endblock %}

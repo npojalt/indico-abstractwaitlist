@@ -82,6 +82,9 @@ class AbstractWaitlistPlugin(IndicoPlugin):
     default_event_settings = {
         'notify_on_opening': True,
         'author_message': '',
+        #: Ids of the contribution types with a waiting list of their own.
+        'list_types': [],
+        'promote_ready_only': False,
     }
 
     def init(self):
@@ -149,7 +152,10 @@ class AbstractWaitlistPlugin(IndicoPlugin):
         if entry is None:
             return None
         from indico_abstractwaitlist.logic import entries
-        return entry.track.title, entries(entry.track).index(entry) + 1
+        place = entry.track.title
+        if entry.contrib_type is not None:
+            place = _('{track}, {type} list').format(track=place, type=entry.contrib_type.name)
+        return place, entries(entry.track, entry.contrib_type).index(entry) + 1
 
 
 class AbstractWaitlistFeature(EventFeature):

@@ -18,9 +18,10 @@ from indico.web.forms.base import FormDefaults
 
 from indico_abstractwaitlist import _, contract
 from indico_abstractwaitlist.access import can_manage_track, can_view_track, viewable_tracks
-from indico_abstractwaitlist.forms import AddEntryForm, SettingsForm
-from indico_abstractwaitlist.logic import (WaitlistError, add_entry, dismiss, entries, move, open_spots, promote,
-                                           record_opening, remove_entry)
+from indico_abstractwaitlist.forms import AddEntryForm, PromoteForm, make_settings_form
+from indico_abstractwaitlist.logic import (WaitlistError, add_entry, all_lists, dismiss, is_ready, list_for, list_types,
+                                           move, open_spots, promote, record_opening, remove_entry, review_status,
+                                           suggested_contrib_type)
 from indico_abstractwaitlist.models.waitlist import OpeningReason, SpotOpening, WaitlistEntry
 from indico_abstractwaitlist.notifications import notify_waitlisted
 from indico_abstractwaitlist.views import WPWaitlistDisplay, WPWaitlistSettings
@@ -75,25 +76,32 @@ class RHTrackBase(RHWaitlistBase):
         return redirect(url_for_plugin('abstractwaitlist.track', self.track))
 
 
+def _row(entry):
+    abstract = entry.abstract
+    status = review_status(abstract)
+    return {
+        'entry': entry,
+        'abstract': abstract,
+        # Without Review Assignment, core's average of every review.
+        'score': status['score'] if status else abstract.score,
+        'status': status,
+        'recommendations': contract.first_value(contract.recommendations, abstract, default={}),
+        'outcome': contract.first_value(contract.outcome_label, abstract),
+        'discussion_url': contract.first_value(contract.discussion_url, abstract),
+    }
+
+
 class RHTrack(RHTrackBase):
     needs_manage = False
 
     def _process(self):
-        rows = []
-        for entry in entries(self.track):
-            abstract = entry.abstract
-            rows.append({
-                'entry': entry,
-                'abstract': abstract,
-                'score': abstract.score,
-                'recommendations': contract.first_value(contract.recommendations, abstract, default={}),
-                'outcome': contract.first_value(contract.outcome_label, abstract),
-                'discussion_url': contract.first_value(contract.discussion_url, abstract),
-            })
+        lists = [(contrib_type, [_row(e) for e in items], open_spots(self.track, contrib_type))
+                 for contrib_type, items in all_lists(self.track)]
         return WPWaitlistDisplay.render_template(
             'track.html', self.event, track=self.track, tracks=viewable_tracks(self.event, session.user),
-            rows=rows, openings=open_spots(self.track), can_manage=can_manage_track(self.track, session.user),
-            candidates=bool(_candidates(self.track)))
+            lists=lists, separate=len(lists) > 1, can_manage=can_manage_track(self.track, session.user),
+            candidates=bool(_candidates(self.track)),
+            ready_only=_settings().get(self.event, 'promote_ready_only'))
 
 
 def _candidates(track):
@@ -113,12 +121,20 @@ class RHAdd(RHTrackBase):
     def _process(self):
         candidates = _candidates(self.track)
         preselect = request.args.get('abstract_id', type=int)
-        form = AddEntryForm(abstracts=candidates,
-                            obj=FormDefaults(abstract_id=preselect, message=_author_message(self.event)))
+        types = list_types(self.event)
+        form = AddEntryForm(abstracts=candidates, list_types=types,
+                            obj=FormDefaults(abstract_id=preselect, message=_author_message(self.event),
+                                             list_choice='auto'))
         if form.validate_on_submit():
             abstract = next(a for a in candidates if a.id == form.abstract_id.data)
+            choice = form.list_choice.data if 'list_choice' in form else 'main'
+            if choice == 'auto':
+                contrib_type = list_for(self.event, abstract.submitted_contrib_type)
+            else:
+                contrib_type = next((ct for ct in types if str(ct.id) == choice), None)
             try:
-                entry = add_entry(abstract, self.track, session.user, rank=form.rank.data, note=form.note.data)
+                entry = add_entry(abstract, self.track, session.user, rank=form.rank.data, note=form.note.data,
+                                  contrib_type=contrib_type)
             except WaitlistError as exc:
                 flash(str(exc), 'error')
             else:
@@ -158,14 +174,28 @@ class RHRemove(RHEntryBase):
 
 
 class RHPromote(RHEntryBase):
-    def _process_POST(self):
-        opening = None
-        opening_id = request.form.get('opening_id', type=int)
-        if opening_id:
-            opening = SpotOpening.query.filter_by(id=opening_id, track_id=self.track.id, resolved_dt=None).first()
+    """Confirm and carry out a promotion: which place it fills, and what it is accepted as."""
+
+    def _process(self):
         abstract = self.entry.abstract
+        opening_id = request.values.get('opening_id', type=int)
+        opening = (SpotOpening.query.filter_by(id=opening_id, track_id=self.track.id, resolved_dt=None).first()
+                   if opening_id else None)
+        if opening is None:
+            spots = open_spots(self.track, self.entry.contrib_type)
+            opening = spots[0] if spots else None
+        default_type = (opening.left_abstract.accepted_contrib_type if opening and opening.left_abstract
+                        and opening.contrib_type else None) or suggested_contrib_type(self.entry)
+        form = PromoteForm(event=self.event, obj=FormDefaults(opening_id=opening.id if opening else '',
+                                                              contrib_type=default_type))
+        if not form.validate_on_submit():
+            return WPWaitlistDisplay.render_template(
+                'promote.html', self.event, track=self.track, entry=self.entry, abstract=abstract, form=form,
+                opening=opening, ready=is_ready(abstract), status=review_status(abstract),
+                ready_only=_settings().get(self.event, 'promote_ready_only'))
         try:
-            email_sent = promote(self.entry, session.user, opening=opening)
+            email_sent = promote(self.entry, session.user, opening=opening, comment=form.comment.data,
+                                 contrib_type=form.contrib_type.data if 'contrib_type' in form else None)
         except WaitlistError as exc:
             flash(str(exc), 'error')
         else:
@@ -192,7 +222,9 @@ class RHOpeningReport(RHTrackBase):
     """For drop-outs Indico never hears of -- a presenter cancelling by email, say."""
 
     def _process_POST(self):
-        record_opening(self.event, self.track, OpeningReason.manual)
+        list_id = request.form.get('list', type=int)
+        contrib_type = next((ct for ct in list_types(self.event) if ct.id == list_id), None)
+        record_opening(self.event, self.track, OpeningReason.manual, contrib_type=contrib_type)
         db.session.flush()
         flash(_('Open place recorded. Promote the next abstract when you are ready.'), 'success')
         return self._back()
@@ -201,7 +233,7 @@ class RHOpeningReport(RHTrackBase):
 class RHSettings(RHManageEventBase):
     def _process(self):
         settings = _settings()
-        form = SettingsForm(obj=FormDefaults(**settings.get_all(self.event)))
+        form = make_settings_form(self.event)(obj=FormDefaults(**settings.get_all(self.event)))
         if form.validate_on_submit():
             settings.set_multi(self.event, form.data)
             flash(_('Settings saved.'), 'success')

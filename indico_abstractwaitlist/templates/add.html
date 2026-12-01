@@ -12,6 +12,6 @@
             <a class="i-button big" href="{{ url_for_plugin('abstractwaitlist.track', track) }}">{% trans %}Cancel{% endtrans %}</a>
         {% endcall %}
     {% else %}
-        <div class="i-callout">{% trans %}Every undecided abstract in this track is already on a waiting list.{% endtrans %}</div>
+        <div class="info-message-box"><div class="message-box-content"><span class="icon"></span><div class="message-text">{% trans %}Every undecided abstract in this track is already on a waiting list.{% endtrans %}</div></div></div>
     {% endif %}
 {% endblock %}

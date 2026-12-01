@@ -25,7 +25,7 @@ blueprint.add_url_rule('/waiting-list/<int:track_id>/<int:entry_id>/move/<any(up
                        'move', RHMove, methods=('POST',))
 blueprint.add_url_rule('/waiting-list/<int:track_id>/<int:entry_id>/remove', 'remove', RHRemove, methods=('POST',))
 blueprint.add_url_rule('/waiting-list/<int:track_id>/<int:entry_id>/promote', 'promote', RHPromote,
-                       methods=('POST',))
+                       methods=('GET', 'POST'))
 blueprint.add_url_rule('/waiting-list/<int:track_id>/openings/report', 'opening_report', RHOpeningReport,
                        methods=('POST',))
 blueprint.add_url_rule('/waiting-list/<int:track_id>/openings/<int:opening_id>/dismiss', 'opening_dismiss',

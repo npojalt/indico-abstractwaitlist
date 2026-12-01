@@ -35,6 +35,9 @@ class WaitlistEntry(db.Model):
     event_id = db.Column(db.Integer, db.ForeignKey('events.events.id'), nullable=False, index=True)
     abstract_id = db.Column(db.Integer, db.ForeignKey('event_abstracts.abstracts.id'), nullable=False, unique=True)
     track_id = db.Column(db.Integer, db.ForeignKey('events.tracks.id'), nullable=False, index=True)
+    #: The contribution type with its own list (e.g. Poster), or None for the track's main list.
+    contrib_type_id = db.Column(db.Integer, db.ForeignKey('events.contribution_types.id'), nullable=True,
+                                index=True)
     rank = db.Column(db.Integer, nullable=False)
     added_by_id = db.Column(db.Integer, db.ForeignKey('users.users.id'), nullable=True)
     added_dt = db.Column(UTCDateTime, nullable=False, default=now_utc)
@@ -43,6 +46,7 @@ class WaitlistEntry(db.Model):
     abstract = db.relationship('Abstract', lazy=True,
                                backref=db.backref('abstractwaitlist_entry', uselist=False, lazy=True))
     track = db.relationship('Track', lazy=True)
+    contrib_type = db.relationship('ContributionType', lazy=True)
     added_by = db.relationship('User', lazy=True)
 
     def __repr__(self):
@@ -59,6 +63,8 @@ class SpotOpening(db.Model):
     event_id = db.Column(db.Integer, db.ForeignKey('events.events.id'), nullable=False, index=True)
     #: None when the abstract that left had been accepted without a track.
     track_id = db.Column(db.Integer, db.ForeignKey('events.tracks.id'), nullable=True, index=True)
+    #: The list the place belongs to: a contribution type with its own list, or None for the main list.
+    contrib_type_id = db.Column(db.Integer, db.ForeignKey('events.contribution_types.id'), nullable=True)
     #: The abstract whose place opened, if known.
     left_abstract_id = db.Column(db.Integer, db.ForeignKey('event_abstracts.abstracts.id'), nullable=True)
     reason = db.Column(PyIntEnum(OpeningReason), nullable=False)
@@ -70,6 +76,7 @@ class SpotOpening(db.Model):
     is_dismissed = db.Column(db.Boolean, nullable=False, default=False)
 
     track = db.relationship('Track', lazy=True)
+    contrib_type = db.relationship('ContributionType', lazy=True)
     left_abstract = db.relationship('Abstract', lazy=True, foreign_keys=left_abstract_id)
     promoted_abstract = db.relationship('Abstract', lazy=True, foreign_keys=promoted_abstract_id)
     resolved_by = db.relationship('User', lazy=True)

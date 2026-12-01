@@ -5,12 +5,12 @@
 
 {% block content %}
     {% if tracks %}
-        <div class="i-callout" style="margin-bottom: 1em;">
+        <div class="info-message-box" style="margin-bottom: 1em;"><div class="message-box-content"><span class="icon"></span><div class="message-text">
             {% trans %}Waiting lists:{% endtrans %}
             {% for track in tracks %}
                 <a href="{{ url_for_plugin('abstractwaitlist.track', track) }}">{{ track.title }}</a>{% if not loop.last %} · {% endif %}
             {% endfor %}
-        </div>
+        </div></div></div>
     {% endif %}
     {{ form_header(form) }}
     {{ form_rows(form) }}
