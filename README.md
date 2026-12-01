@@ -40,8 +40,10 @@ conveners where the event lets conveners judge. Other conveners can view it.
 
 ## Use
 
-1. Install, enable `abstractwaitlist` in `PLUGINS`, and run
-   `indico db --plugin abstractwaitlist upgrade`.
+1. Install the wheel from the latest
+   [release](../../releases) into the site's virtualenv (the release notes
+   give the exact command), enable `abstractwaitlist` in `PLUGINS`, run
+   `indico db --plugin abstractwaitlist upgrade`, and restart Indico.
 2. In a conference, switch on **Abstract waiting list** under *Features*.
 3. Optionally edit the defaults under *Workflows > Waiting list*. Conveners
    use the "Waiting list" menu entry.
@@ -50,9 +52,25 @@ Promotion sends an email only if the event has an abstract notification for
 accepted abstracts (*Call for Abstracts > Email notifications*). The page
 says whether one was sent.
 
+## Languages
+
+English and Japanese. Each email goes out in its recipient's language (their
+Indico setting, else the server default), not the language of whoever
+triggered it.
+
 ## Development
 
     pytest tests   # with INDICO_TEST_DATABASE_URI set
+
+After changing user-facing strings, from an Indico checkout:
+
+    indico i18n extract plugin --python <repo>
+    indico i18n update plugin --python <repo>
+
+then translate the new entries in
+`indico_abstractwaitlist/translations/ja_JP/LC_MESSAGES/messages.po`. Releases compile
+the catalogues into the wheel (`.github/workflows/release.yml`); tag
+`v<version>` to publish one.
 
 ## Licence
 

@@ -1,0 +1,457 @@
+# Translations template for indico-plugin-abstractwaitlist.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the indico-plugin-abstractwaitlist project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: indico-plugin-abstractwaitlist 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 05:49+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: indico_abstractwaitlist/controllers.py
+msgid "You do not convene any track of this event."
+msgstr ""
+
+#: indico_abstractwaitlist/controllers.py
+#, python-brace-format
+msgid "#{id} added to the waiting list at rank {rank}."
+msgstr ""
+
+#: indico_abstractwaitlist/controllers.py
+#, python-brace-format
+msgid "{} removed from the waiting list. It is still awaiting a decision."
+msgstr ""
+
+#: indico_abstractwaitlist/controllers.py
+#, python-brace-format
+msgid "{} accepted, and its authors have been sent the acceptance email."
+msgstr ""
+
+#: indico_abstractwaitlist/controllers.py
+#, python-brace-format
+msgid ""
+"{} accepted. No email was sent: this event has no abstract notification for accepted abstracts (Call for Abstracts > "
+"Email notifications)."
+msgstr ""
+
+#: indico_abstractwaitlist/controllers.py
+msgid "Dismissed."
+msgstr ""
+
+#: indico_abstractwaitlist/controllers.py
+msgid "Open place recorded. Promote the next abstract when you are ready."
+msgstr ""
+
+#: indico_abstractwaitlist/controllers.py
+msgid "Settings saved."
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Email conveners when a place opens"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Default message to waitlisted authors"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Offered, editable, each time an abstract is put on the waiting list. Leave empty for the built-in text."
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Separate lists"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid ""
+"Contribution types that get a waiting list of their own in each track -- e.g. Poster, so that a withdrawn poster is "
+"offered to the next poster. Everything else shares the main list."
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Promote only abstracts whose reviews are complete"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid ""
+"With Review assignment: an abstract can be promoted only once every review it should have is in and none predates its"
+" latest revision."
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py indico_abstractwaitlist/templates/track.html
+msgid "Abstract"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py indico_abstractwaitlist/templates/track.html
+msgid "List"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Which of the track's waiting lists it goes on."
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py indico_abstractwaitlist/templates/track.html
+msgid "Rank"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "1 is promoted first. Leave empty to add at the end."
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Note for the committee"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Email the authors"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Message to the authors"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "By its contribution type"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py indico_abstractwaitlist/templates/track.html
+msgid "Main list"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+#, python-brace-format
+msgid "{} list"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Accept as"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "The type it was submitted as"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Judgment comment"
+msgstr ""
+
+#: indico_abstractwaitlist/forms.py
+msgid "Stored with Indico's judgment, as for any accepted abstract."
+msgstr ""
+
+#: indico_abstractwaitlist/logic.py
+msgid "Only an abstract still awaiting a decision can be waitlisted."
+msgstr ""
+
+#: indico_abstractwaitlist/logic.py
+#, python-brace-format
+msgid "The abstract is not in the track \"{}\"."
+msgstr ""
+
+#: indico_abstractwaitlist/logic.py
+#, python-brace-format
+msgid "Abstract #{} is already on a waiting list."
+msgstr ""
+
+#: indico_abstractwaitlist/logic.py
+#, python-brace-format
+msgid "Abstract #{} has already been decided."
+msgstr ""
+
+#: indico_abstractwaitlist/logic.py
+#, python-brace-format
+msgid "Abstract #{} still has reviews outstanding or written before its latest revision."
+msgstr ""
+
+#: indico_abstractwaitlist/plugin.py
+msgid ""
+"Thank you for your proposal. The committee would like to include it, but the programme is full, so it has been placed"
+" on the waiting list for its track. If a place opens up we will contact you straight away."
+msgstr ""
+
+#: indico_abstractwaitlist/plugin.py indico_abstractwaitlist/templates/settings.html
+#: indico_abstractwaitlist/templates/track.html
+msgid "Waiting list"
+msgstr ""
+
+#: indico_abstractwaitlist/plugin.py
+#, python-brace-format
+msgid "{track}, {type} list"
+msgstr ""
+
+#: indico_abstractwaitlist/plugin.py
+msgid "Abstract waiting list"
+msgstr ""
+
+#: indico_abstractwaitlist/plugin.py
+msgid ""
+"Keep a ranked reserve of abstracts per track and promote the next one with one click when an accepted presenter "
+"withdraws."
+msgstr ""
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Accepted abstract withdrawn"
+msgstr ""
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Acceptance reset"
+msgstr ""
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Contribution deleted"
+msgstr ""
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Reported by hand"
+msgstr ""
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Decision changed"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/add.html
+msgid "Add to the waiting list"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/add.html indico_abstractwaitlist/templates/promote.html
+msgid "Cancel"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/add.html
+msgid "Every undecided abstract in this track is already on a waiting list."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "Promote #%(id)s"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid ""
+"Accept #%(id)s \"%(title)s\" in the track \"%(track)s\". This is Indico's own acceptance: the abstract becomes a "
+"contribution, and its authors get the acceptance email if the event has one set up."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "It fills the open place: %(reason)s"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "Reviews complete: %(done)s current review(s)."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "Reviews not complete: %(done)s of %(target)s current."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "%(count)s review(s) predate the latest revision."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/promote.html
+msgid "The settings allow promoting only abstracts whose reviews are complete."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/promote.html
+msgid "Accept it"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/settings.html
+msgid "Waiting lists:"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/settings.html
+msgid "Save"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Every review it should have is in, and none predates its latest revision"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Ready"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Not ready"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(done)s of %(target)s reviews"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(count)s pre-revision"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Add abstract"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "A presenter dropped out in a way Indico did not see"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "A place opened in this track"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "You can view this list. Changing it or promoting takes judging rights."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(name)s list"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(count)s open place(s)"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "Promote #%(id)s…"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Dismiss"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Mean of the reviews that count: with Review assignment, reviews written before the latest revision are left out"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Score"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Reviews"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "discussion"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "added %(date)s"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(count)s not counted"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Move to top"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Move up"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Move down"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Move to bottom"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Set rank"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Its reviews are not complete yet"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Promote"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Promote…"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Remove"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Take this abstract off the waiting list? It stays undecided."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Remove from the waiting list"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "This list is empty."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "The waiting list for this track is empty."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+#, python-format
+msgid "A place opened in \"%(track)s\""
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+#, python-format
+msgid "A place opened in %(title)s"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+msgid "Dear convener,"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+#, python-format
+msgid "Abstract #%(id)s \"%(title)s\" no longer holds its place (%(reason)s)."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+#, python-format
+msgid "A place has opened (%(reason)s)."
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+msgid "The waiting list for the track, with a \"Promote\" button on the next abstract:"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/waitlisted.txt
+#, python-format
+msgid "Your abstract #%(id)s is on the waiting list"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/waitlisted.txt
+msgid "Dear author,"
+msgstr ""
+
+#: indico_abstractwaitlist/templates/emails/waitlisted.txt
+#, python-format
+msgid "About your abstract \"%(title)s\" submitted to %(event)s:"
+msgstr ""
+

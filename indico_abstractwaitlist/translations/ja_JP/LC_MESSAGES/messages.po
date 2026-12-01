@@ -1,0 +1,467 @@
+# Japanese (Japan) translations for indico-plugin-abstractwaitlist.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the
+# indico-plugin-abstractwaitlist project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: indico-plugin-abstractwaitlist 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 05:49+0000\n"
+"PO-Revision-Date: 2026-12-01 05:49+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja_JP\n"
+"Language-Team: ja_JP <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: indico_abstractwaitlist/controllers.py
+msgid "You do not convene any track of this event."
+msgstr "このイベントで世話人を務めているトラックはありません。"
+
+#: indico_abstractwaitlist/controllers.py
+#, python-brace-format
+msgid "#{id} added to the waiting list at rank {rank}."
+msgstr "#{id} を補欠リストの {rank} 番に追加しました。"
+
+#: indico_abstractwaitlist/controllers.py
+#, python-brace-format
+msgid "{} removed from the waiting list. It is still awaiting a decision."
+msgstr "{} を補欠リストから外しました。引き続き判定待ちです。"
+
+#: indico_abstractwaitlist/controllers.py
+#, python-brace-format
+msgid "{} accepted, and its authors have been sent the acceptance email."
+msgstr "{} を採択し、著者に採択通知メールを送信しました。"
+
+#: indico_abstractwaitlist/controllers.py
+#, python-brace-format
+msgid ""
+"{} accepted. No email was sent: this event has no abstract notification for accepted abstracts "
+"(Call for Abstracts > Email notifications)."
+msgstr "{} を採択しました。このイベントには採択時のアブストラクト通知が設定されていないため、メールは送信されませんでした（アブストラクトの募集 > メール通知）。"
+
+#: indico_abstractwaitlist/controllers.py
+msgid "Dismissed."
+msgstr "対応不要にしました。"
+
+#: indico_abstractwaitlist/controllers.py
+msgid "Open place recorded. Promote the next abstract when you are ready."
+msgstr "空き枠を記録しました。準備ができたら次のアブストラクトを繰り上げてください。"
+
+#: indico_abstractwaitlist/controllers.py
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Email conveners when a place opens"
+msgstr "空き枠ができたら世話人にメールする"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Default message to waitlisted authors"
+msgstr "補欠になった著者への既定のメッセージ"
+
+#: indico_abstractwaitlist/forms.py
+msgid ""
+"Offered, editable, each time an abstract is put on the waiting list. Leave empty for the built-in"
+" text."
+msgstr "アブストラクトを補欠リストに入れるたびに、編集可能な文面として表示されます。空欄の場合は組み込みの文面を使います。"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Separate lists"
+msgstr "別リスト"
+
+#: indico_abstractwaitlist/forms.py
+msgid ""
+"Contribution types that get a waiting list of their own in each track -- e.g. Poster, so that a "
+"withdrawn poster is offered to the next poster. Everything else shares the main list."
+msgstr "各トラックで独自の補欠リストを持つ投稿タイプです。たとえばポスターを選ぶと、取り下げられたポスターの枠は次のポスターに回ります。それ以外はすべてメインリストを共有します。"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Promote only abstracts whose reviews are complete"
+msgstr "審査がそろったアブストラクトだけを繰り上げる"
+
+#: indico_abstractwaitlist/forms.py
+msgid ""
+"With Review assignment: an abstract can be promoted only once every review it should have is in "
+"and none predates its latest revision."
+msgstr "審査割り当てプラグインがある場合：必要な審査がすべて提出され、どれも最新の改訂より前のものでない場合にのみ、アブストラクトを繰り上げられます。"
+
+#: indico_abstractwaitlist/forms.py indico_abstractwaitlist/templates/track.html
+msgid "Abstract"
+msgstr "アブストラクト"
+
+#: indico_abstractwaitlist/forms.py indico_abstractwaitlist/templates/track.html
+msgid "List"
+msgstr "リスト"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Which of the track's waiting lists it goes on."
+msgstr "トラックのどの補欠リストに入れるか。"
+
+#: indico_abstractwaitlist/forms.py indico_abstractwaitlist/templates/track.html
+msgid "Rank"
+msgstr "順位"
+
+#: indico_abstractwaitlist/forms.py
+msgid "1 is promoted first. Leave empty to add at the end."
+msgstr "1 番から順に繰り上げます。空欄の場合は末尾に追加します。"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Note for the committee"
+msgstr "委員会へのメモ"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Email the authors"
+msgstr "著者にメールする"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Message to the authors"
+msgstr "著者へのメッセージ"
+
+#: indico_abstractwaitlist/forms.py
+msgid "By its contribution type"
+msgstr "投稿タイプに従う"
+
+#: indico_abstractwaitlist/forms.py indico_abstractwaitlist/templates/track.html
+msgid "Main list"
+msgstr "メインリスト"
+
+#: indico_abstractwaitlist/forms.py
+#, python-brace-format
+msgid "{} list"
+msgstr "{}リスト"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Accept as"
+msgstr "採択する投稿タイプ"
+
+#: indico_abstractwaitlist/forms.py
+msgid "The type it was submitted as"
+msgstr "投稿時のタイプ"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Judgment comment"
+msgstr "判定コメント"
+
+#: indico_abstractwaitlist/forms.py
+msgid "Stored with Indico's judgment, as for any accepted abstract."
+msgstr "他の採択アブストラクトと同様に、Indico の判定と一緒に保存されます。"
+
+#: indico_abstractwaitlist/logic.py
+msgid "Only an abstract still awaiting a decision can be waitlisted."
+msgstr "補欠にできるのは、まだ判定待ちのアブストラクトだけです。"
+
+#: indico_abstractwaitlist/logic.py
+#, python-brace-format
+msgid "The abstract is not in the track \"{}\"."
+msgstr "このアブストラクトはトラック「{}」にありません。"
+
+#: indico_abstractwaitlist/logic.py
+#, python-brace-format
+msgid "Abstract #{} is already on a waiting list."
+msgstr "アブストラクト #{} はすでに補欠リストに入っています。"
+
+#: indico_abstractwaitlist/logic.py
+#, python-brace-format
+msgid "Abstract #{} has already been decided."
+msgstr "アブストラクト #{} はすでに判定済みです。"
+
+#: indico_abstractwaitlist/logic.py
+#, python-brace-format
+msgid "Abstract #{} still has reviews outstanding or written before its latest revision."
+msgstr "アブストラクト #{} には、未提出の審査か、最新の改訂より前に書かれた審査が残っています。"
+
+#: indico_abstractwaitlist/plugin.py
+msgid ""
+"Thank you for your proposal. The committee would like to include it, but the programme is full, "
+"so it has been placed on the waiting list for its track. If a place opens up we will contact you "
+"straight away."
+msgstr "ご応募ありがとうございます。委員会としてはぜひ採択したいのですが、プログラムが満員のため、トラックの補欠リストに登録しました。空きが出ましたら、すぐにご連絡いたします。"
+
+#: indico_abstractwaitlist/plugin.py indico_abstractwaitlist/templates/settings.html
+#: indico_abstractwaitlist/templates/track.html
+msgid "Waiting list"
+msgstr "補欠リスト"
+
+#: indico_abstractwaitlist/plugin.py
+#, python-brace-format
+msgid "{track}, {type} list"
+msgstr "{track}・{type}リスト"
+
+#: indico_abstractwaitlist/plugin.py
+msgid "Abstract waiting list"
+msgstr "アブストラクトの補欠リスト"
+
+#: indico_abstractwaitlist/plugin.py
+msgid ""
+"Keep a ranked reserve of abstracts per track and promote the next one with one click when an "
+"accepted presenter withdraws."
+msgstr "トラックごとに順位付きの補欠アブストラクトを管理し、採択された発表者が辞退したときにワンクリックで次を繰り上げます。"
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Accepted abstract withdrawn"
+msgstr "採択済みアブストラクトの取り下げ"
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Acceptance reset"
+msgstr "採択の取り消し"
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Contribution deleted"
+msgstr "投稿の削除"
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Reported by hand"
+msgstr "手動で報告"
+
+#: indico_abstractwaitlist/models/waitlist.py
+msgid "Decision changed"
+msgstr "判定の変更"
+
+#: indico_abstractwaitlist/templates/add.html
+msgid "Add to the waiting list"
+msgstr "補欠リストに追加"
+
+#: indico_abstractwaitlist/templates/add.html indico_abstractwaitlist/templates/promote.html
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: indico_abstractwaitlist/templates/add.html
+msgid "Every undecided abstract in this track is already on a waiting list."
+msgstr "このトラックの判定待ちアブストラクトは、すべてすでに補欠リストに入っています。"
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "Promote #%(id)s"
+msgstr "#%(id)s を繰り上げ"
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid ""
+"Accept #%(id)s \"%(title)s\" in the track \"%(track)s\". This is Indico's own acceptance: the "
+"abstract becomes a contribution, and its authors get the acceptance email if the event has one "
+"set up."
+msgstr ""
+"トラック「%(track)s」で #%(id)s「%(title)s」を採択します。これは Indico "
+"本体による採択です。アブストラクトは投稿になり、イベントで設定されていれば著者に採択通知メールが送られます。"
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "It fills the open place: %(reason)s"
+msgstr "埋める空き枠：%(reason)s"
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "Reviews complete: %(done)s current review(s)."
+msgstr "審査完了：最新の審査 %(done)s 件。"
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "Reviews not complete: %(done)s of %(target)s current."
+msgstr "審査未完了：最新の審査 %(target)s 件中 %(done)s 件。"
+
+#: indico_abstractwaitlist/templates/promote.html
+#, python-format
+msgid "%(count)s review(s) predate the latest revision."
+msgstr "%(count)s 件の審査が最新の改訂より前のものです。"
+
+#: indico_abstractwaitlist/templates/promote.html
+msgid "The settings allow promoting only abstracts whose reviews are complete."
+msgstr "設定により、審査がそろったアブストラクトだけを繰り上げられます。"
+
+#: indico_abstractwaitlist/templates/promote.html
+msgid "Accept it"
+msgstr "採択する"
+
+#: indico_abstractwaitlist/templates/settings.html
+msgid "Waiting lists:"
+msgstr "補欠リスト："
+
+#: indico_abstractwaitlist/templates/settings.html
+msgid "Save"
+msgstr "保存"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Every review it should have is in, and none predates its latest revision"
+msgstr "必要な審査がすべて提出され、どれも最新の改訂より前のものではありません"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Ready"
+msgstr "準備完了"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Not ready"
+msgstr "未完了"
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(done)s of %(target)s reviews"
+msgstr "審査 %(target)s 件中 %(done)s 件"
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(count)s pre-revision"
+msgstr "改訂前 %(count)s 件"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Add abstract"
+msgstr "アブストラクトを追加"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "A presenter dropped out in a way Indico did not see"
+msgstr "Indico に記録されない形で発表者が辞退した"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "A place opened in this track"
+msgstr "このトラックに空き枠ができた"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "You can view this list. Changing it or promoting takes judging rights."
+msgstr "このリストは閲覧できます。変更や繰り上げには判定権限が必要です。"
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(name)s list"
+msgstr "%(name)sリスト"
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(count)s open place(s)"
+msgstr "空き枠 %(count)s 件"
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "Promote #%(id)s…"
+msgstr "#%(id)s を繰り上げ…"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Dismiss"
+msgstr "対応不要にする"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid ""
+"Mean of the reviews that count: with Review assignment, reviews written before the latest "
+"revision are left out"
+msgstr "数えられる審査の平均です。審査割り当てプラグインがある場合、最新の改訂より前に書かれた審査は除外されます"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Score"
+msgstr "スコア"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Reviews"
+msgstr "審査"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "discussion"
+msgstr "議論"
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "added %(date)s"
+msgstr "%(date)s に追加"
+
+#: indico_abstractwaitlist/templates/track.html
+#, python-format
+msgid "%(count)s not counted"
+msgstr "%(count)s 件は対象外"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Move to top"
+msgstr "先頭へ移動"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Move up"
+msgstr "上へ移動"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Move down"
+msgstr "下へ移動"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Move to bottom"
+msgstr "末尾へ移動"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Set rank"
+msgstr "順位を設定"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Its reviews are not complete yet"
+msgstr "審査がまだそろっていません"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Promote"
+msgstr "繰り上げ"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Promote…"
+msgstr "繰り上げ…"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Remove"
+msgstr "削除"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Take this abstract off the waiting list? It stays undecided."
+msgstr "このアブストラクトを補欠リストから外しますか？判定待ちのまま残ります。"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "Remove from the waiting list"
+msgstr "補欠リストから外す"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "This list is empty."
+msgstr "このリストは空です。"
+
+#: indico_abstractwaitlist/templates/track.html
+msgid "The waiting list for this track is empty."
+msgstr "このトラックの補欠リストは空です。"
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+#, python-format
+msgid "A place opened in \"%(track)s\""
+msgstr "「%(track)s」に空き枠ができました"
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+#, python-format
+msgid "A place opened in %(title)s"
+msgstr "%(title)s に空き枠ができました"
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+msgid "Dear convener,"
+msgstr "世話人各位"
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+#, python-format
+msgid "Abstract #%(id)s \"%(title)s\" no longer holds its place (%(reason)s)."
+msgstr "アブストラクト #%(id)s「%(title)s」の枠が空きました（%(reason)s）。"
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+#, python-format
+msgid "A place has opened (%(reason)s)."
+msgstr "空き枠ができました（%(reason)s）。"
+
+#: indico_abstractwaitlist/templates/emails/opening.txt
+msgid "The waiting list for the track, with a \"Promote\" button on the next abstract:"
+msgstr "トラックの補欠リスト（次のアブストラクトに「繰り上げ」ボタンがあります）："
+
+#: indico_abstractwaitlist/templates/emails/waitlisted.txt
+#, python-format
+msgid "Your abstract #%(id)s is on the waiting list"
+msgstr "アブストラクト #%(id)s は補欠リストに登録されました"
+
+#: indico_abstractwaitlist/templates/emails/waitlisted.txt
+msgid "Dear author,"
+msgstr "著者各位"
+
+#: indico_abstractwaitlist/templates/emails/waitlisted.txt
+#, python-format
+msgid "About your abstract \"%(title)s\" submitted to %(event)s:"
+msgstr "%(event)s に投稿されたアブストラクト「%(title)s」について："
+

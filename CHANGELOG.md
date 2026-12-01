@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-01)
 
 - First version. See README.md for what it does.
 - "Ready" column: whether an entry's reviews are complete and current (with
@@ -8,3 +8,6 @@
 - Separate waiting lists per contribution type (e.g. Poster) in each track.
 - Promote is now a page showing the place being filled, with an "Accept as"
   contribution type.
+- Japanese translation. Emails are sent in each recipient's language.
+- Release workflow: tagging `v<version>` publishes the wheel, with compiled
+  translations, on the GitHub release.
