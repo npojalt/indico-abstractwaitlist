@@ -231,6 +231,9 @@ class RHOpeningReport(RHTrackBase):
 
 
 class RHSettings(RHManageEventBase):
+    # The menu entry is offered to abstract managers too, not only full managers.
+    PERMISSION = 'abstracts'
+
     def _process(self):
         settings = _settings()
         form = make_settings_form(self.event)(obj=FormDefaults(**settings.get_all(self.event)))

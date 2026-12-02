@@ -45,8 +45,9 @@ conveners where the event lets conveners judge. Other conveners can view it.
    give the exact command), enable `abstractwaitlist` in `PLUGINS`, run
    `indico db --plugin abstractwaitlist upgrade`, and restart Indico.
 2. In a conference, switch on **Abstract waiting list** under *Features*.
-3. Optionally edit the defaults under *Workflows > Waiting list*. Conveners
-   use the "Waiting list" menu entry.
+3. Optionally edit the defaults under *Workflows > Waiting list*. Event
+   managers and anyone with the abstracts management permission can edit
+   them. Conveners use the "Waiting list" menu entry.
 
 Promotion sends an email only if the event has an abstract notification for
 accepted abstracts (*Call for Abstracts > Email notifications*). The page
