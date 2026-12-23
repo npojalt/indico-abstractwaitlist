@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- CI now tests against Indico 3.3.15, the version the plugin is deployed
+  on. The released wheel works unchanged on 3.3.15; there is nothing to
+  reinstall.
+
 ## 0.1.1 (2026-12-02)
 
 - Organisers with only the abstracts management permission can now open
